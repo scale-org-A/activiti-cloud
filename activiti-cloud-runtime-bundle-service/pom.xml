@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>org.activiti.cloud</groupId>
+    <artifactId>activiti-cloud-build-parent</artifactId>
+    <version>9.1.0-SNAPSHOT</version>
+    <relativePath>../activiti-cloud-build</relativePath>
+  </parent>
+  <artifactId>activiti-cloud-runtime-bundle-service-parent</artifactId>
+  <packaging>pom</packaging>
+  <name>Activiti Cloud Runtime Bundle Service :: Parent</name>
+  <modules>
+    <module>activiti-cloud-runtime-bundle-dependencies</module>
+    <module>activiti-cloud-services-runtime-bundle</module>
+    <module>activiti-cloud-starter-runtime-bundle</module>
+    <module>activiti-cloud-starter-runtime-bundle-it</module>
+  </modules>
+  <properties>
+    <activiti.version>9.1.0-alpha.146</activiti.version>
+    <commons-fileupload.version>1.6.0</commons-fileupload.version>
+    <shedlock.version>7.12.0</shedlock.version>
+  </properties>
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>net.javacrumbs.shedlock</groupId>
+        <artifactId>shedlock-spring</artifactId>
+        <version>${shedlock.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>net.javacrumbs.shedlock</groupId>
+        <artifactId>shedlock-provider-jdbc-template</artifactId>
+        <version>${shedlock.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.activiti.cloud</groupId>
+        <artifactId>activiti-cloud-build-dependencies-parent</artifactId>
+        <version>${project.version}</version>
+        <scope>import</scope>
+        <type>pom</type>
+      </dependency>
+      <dependency>
+        <groupId>org.activiti.cloud</groupId>
+        <artifactId>activiti-cloud-service-common-dependencies</artifactId>
+        <version>${project.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.activiti</groupId>
+        <artifactId>activiti-dependencies</artifactId>
+        <version>${activiti.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+  <!-- Marker BoMs for dependency convergence tests -->
+  <dependencies>
+    <dependency>
+      <groupId>org.activiti.cloud</groupId>
+      <artifactId>activiti-cloud-build-parent</artifactId>
+      <version>${project.version}</version>
+      <type>pom</type>
+    </dependency>
+    <!-- Activiti Cloud Common Dependencies -->
+    <dependency>
+      <groupId>org.activiti.cloud</groupId>
+      <artifactId>activiti-cloud-service-common-dependencies</artifactId>
+      <version>${project.version}</version>
+      <type>pom</type>
+    </dependency>
+    <!-- Activiti Core Dependencies -->
+    <dependency>
+      <groupId>org.activiti</groupId>
+      <artifactId>activiti-dependencies</artifactId>
+      <version>${activiti.version}</version>
+      <type>pom</type>
+    </dependency>
+  </dependencies>
+</project>

@@ -1,0 +1,47 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
+    hooks:
+      - id: check-merge-conflict
+      - id: fix-byte-order-marker
+      - id: mixed-line-ending
+        args: ['--fix=lf']
+      - id: end-of-file-fixer
+        exclude: ^\.github/workflows/.*\.(lock\.yml|md)$
+      - id: trailing-whitespace
+        exclude: ^\.github/workflows/.*\.(lock\.yml|md)$
+      - id: check-yaml
+      - id: check-json
+        exclude: ^.*invalid.*\.json$
+      - id: check-xml
+  - repo: https://github.com/pre-commit/mirrors-prettier
+    rev: f12edd9c7be1c20cfa42420fd0e6df71e42b51ea # frozen: v4.0.0-alpha.8
+    hooks:
+      - id: prettier
+        types_or:
+          - java
+          - markdown
+        additional_dependencies:
+          - prettier@3.10.2
+          - prettier-plugin-java@2.12.0
+        exclude: ^\.github/workflows/.*\.(lock\.yml|md)$
+  - repo: https://github.com/sirosen/check-jsonschema
+    rev: 5cd68003238a7d47422b94d96a5fa492667cc92c # frozen: 0.40.0
+    hooks:
+      - id: check-dependabot
+      - id: check-github-actions
+      - id: check-github-workflows
+        exclude: ^\.github/workflows/.*\.lock\.yml$
+  - repo: https://github.com/semgrep/pre-commit
+    rev: 4d4783a59d394cd5ec148149cfb84f7c163a5e42 # frozen: v1.189.0
+    hooks:
+      - id: semgrep
+        types_or:
+          - java
+          - xml
+        args: ["--config", ".semgrep.yaml", "--error", "--metrics=off"]
+  - repo: https://github.com/rhysd/actionlint
+    rev: 914e7df21a07ef503a81201c76d2b11c789d3fca # frozen: v1.7.12
+    hooks:
+      - id: actionlint
+        exclude: '^\.github/workflows/.*\.lock\.yml$'

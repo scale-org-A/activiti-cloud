@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>org.activiti.cloud</groupId>
+    <artifactId>activiti-cloud-build-parent</artifactId>
+    <version>9.1.0-SNAPSHOT</version>
+  </parent>
+  <artifactId>activiti-cloud-build-dependencies-parent</artifactId>
+  <packaging>pom</packaging>
+  <name>Activiti Cloud :: Dependencies Parent</name>
+  <properties>
+    <graphql-java.version>26.1</graphql-java.version>
+    <spring-cloud.version>2025.1.4</spring-cloud.version>
+    <commons-fileupload.version>1.6.0</commons-fileupload.version>
+    <netty.version>4.2.21.Final</netty.version>
+    <jackson.version>3.1.7</jackson.version>
+    <jackson2.version>2.23.0</jackson2.version>
+    <rest-assured.version>6.0.0</rest-assured.version>
+    <!-- AAE-43864 temporary update for security issue -->
+    <plexus-utils.version>4.3.0</plexus-utils.version>
+    <!-- Security fix AAE-47212/AAE-47213: override spring-kafka transitive version. -->
+    <spring-kafka.version>4.2.0</spring-kafka.version>
+    <!-- Security fix AAE-49996: hibernate-platform pins micrometer-core below the version Spring Boot manages. -->
+    <micrometer.version>1.18.0</micrometer.version>
+    <!-- Security fix AAE-50658: override httpcore5 (incl. httpcore5-h2) transitive version. -->
+    <httpcore5.version>5.4.4</httpcore5.version>
+    <!-- Security fix AAE-50658: override httpclient5 (incl. httpclient5-cache/-fluent) transitive version. -->
+    <httpclient5.version>5.6.5</httpclient5.version>
+    <!-- Security fix AAE-52151 (was AAE-50657): override RabbitMQ amqp-client for GHSA-jh4v-gfqj-7rhx (frame-level OOM). Remove once the managed Spring Boot BOM ships amqp-client 5.34.0+. -->
+    <amqp-client.version>5.37.0</amqp-client.version>
+  </properties>
+  <dependencyManagement>
+    <dependencies>
+      <!-- Security fix AAE-45579: netty BOM update -->
+      <dependency>
+        <groupId>io.netty</groupId>
+        <artifactId>netty-bom</artifactId>
+        <version>${netty.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.hibernate.orm</groupId>
+        <artifactId>hibernate-platform</artifactId>
+        <version>${hibernate.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <!-- AAE-47587 Jackson 3.x BOM override -->
+      <dependency>
+        <groupId>tools.jackson</groupId>
+        <artifactId>jackson-bom</artifactId>
+        <version>${jackson.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <!-- AAE-47589 Jackson BOM override -->
+      <dependency>
+        <groupId>com.fasterxml.jackson</groupId>
+        <artifactId>jackson-bom</artifactId>
+        <version>${jackson2.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-dependencies</artifactId>
+        <version>${spring-boot.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <!-- Security fix AAE-49996: hibernate-platform (imported above) pins micrometer-core to 1.16.0,
+           which wins over Spring Boot's managed 1.16.6 since both are import-scope BOMs and
+           hibernate-platform is declared first. Remove once hibernate-platform stops pinning it below
+           the version Spring Boot manages. -->
+      <dependency>
+        <groupId>io.micrometer</groupId>
+        <artifactId>micrometer-core</artifactId>
+        <version>${micrometer.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-dependencies</artifactId>
+        <version>${spring-cloud.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-text</artifactId>
+        <version>1.15.0</version>
+      </dependency>
+      <!-- Security fix: override commons-fileupload transitive version -->
+      <dependency>
+        <groupId>commons-fileupload</groupId>
+        <artifactId>commons-fileupload</artifactId>
+        <version>${commons-fileupload.version}</version>
+      </dependency>
+
+      <!-- Security fix AAE-47212/AAE-47213: override spring-kafka transitive version. -->
+      <dependency>
+        <groupId>org.springframework.kafka</groupId>
+        <artifactId>spring-kafka</artifactId>
+        <version>${spring-kafka.version}</version>
+      </dependency>
+
+      <!-- Security fix AAE-50658: override httpcore5/httpcore5-h2. Remove once the managed Spring Boot BOM ships httpcore5 5.4.3+.-->
+      <dependency>
+        <groupId>org.apache.httpcomponents.core5</groupId>
+        <artifactId>httpcore5</artifactId>
+        <version>${httpcore5.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.httpcomponents.core5</groupId>
+        <artifactId>httpcore5-h2</artifactId>
+        <version>${httpcore5.version}</version>
+      </dependency>
+
+      <!-- Security fix AAE-50658: httpclient5 classic-I/O connection leak DoS. Separate release train from
+           httpcore5, managed by its own Spring Boot property. Remove once the managed Spring Boot BOM ships
+           httpclient5 5.6.3+. -->
+      <dependency>
+        <groupId>org.apache.httpcomponents.client5</groupId>
+        <artifactId>httpclient5</artifactId>
+        <version>${httpclient5.version}</version>
+      </dependency>
+
+      <!-- Security fix AAE-52151 (was AAE-50658): com.rabbitmq:amqp-client transitive version. Managed by the import-scope
+           Spring Boot BOM, so a property alone does not override it; an explicit dependencyManagement entry is
+           required. Remove once the managed Spring Boot BOM ships amqp-client 5.34.0+. -->
+      <dependency>
+        <groupId>com.rabbitmq</groupId>
+        <artifactId>amqp-client</artifactId>
+        <version>${amqp-client.version}</version>
+      </dependency>
+
+      <dependency>
+        <groupId>org.codehaus.plexus</groupId>
+        <artifactId>plexus-utils</artifactId>
+        <version>${plexus-utils.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>io.rest-assured</groupId>
+        <artifactId>spring-mock-mvc</artifactId>
+        <version>${rest-assured.version}</version>
+      </dependency>
+      <!-- Exclude android-json stub from jsonassert -->
+      <dependency>
+        <groupId>org.skyscreamer</groupId>
+        <artifactId>jsonassert</artifactId>
+        <exclusions>
+          <exclusion>
+            <groupId>com.vaadin.external.google</groupId>
+            <artifactId>android-json</artifactId>
+          </exclusion>
+        </exclusions>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+</project>

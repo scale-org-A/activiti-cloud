@@ -1,0 +1,7 @@
+---
+exclude_paths:
+  - "**/*.pg.schema*.sql"
+  - "**/*.oracle.schema*.sql"
+  - "**/oracle.schema.sql"
+  - "**/*.h2.schema*.sql"
+  - "**/h2.schema.sql"

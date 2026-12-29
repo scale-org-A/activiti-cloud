@@ -1,0 +1,28 @@
+{
+  "id": "basicExclusiveGatewayModel",
+  "name": "myProcess.bpmn",
+  "extensions": {
+    "basicExclusiveGateway": {
+      "properties": {
+        "0099e926-0af4-41ce-8ad9-a87fcc14c0b5": {
+          "id": "0099e926-0af4-41ce-8ad9-a87fcc14c0b5",
+          "name": "input",
+          "type": "integer",
+          "required": false
+        }
+      },
+      "mappings": {
+        "task1": {
+          "mappingType": "MAP_ALL"
+        },
+        "task2": {
+          "mappingType": "MAP_ALL"
+        },
+        "task3": {
+          "mappingType": "MAP_ALL"
+        }
+      },
+      "constants": {}
+    }
+  }
+}
