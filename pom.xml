@@ -225,7 +225,7 @@
     <checkstyle.version>14.5.0</checkstyle.version>
     <maven-sonar-plugin.version>5.9.0.7382</maven-sonar-plugin.version>
     <json-unit.version>6.4.1</json-unit.version>
-    <org-json.version>20260814</org-json.version>
+    <org-json.version>20261213</org-json.version>
 
     <!-- dependencies versions -->
     <hibernate.version>7.4.18.Final</hibernate.version>
